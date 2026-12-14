@@ -18,6 +18,8 @@ TYPES_LUS = {"application/pdf"}  # pièces jointes lues ; les autres (images, ta
 class ConnecteurConfluence:
     """mode_droits = "fichier" (offre gratuite, config/droits.yaml) ou "confluence" (vrais droits)."""
 
+    source = "confluence"
+
     def __init__(self, client: httpx.Client, espaces: list[str], mode_droits: str = "fichier",
                  config_droits: dict | None = None):
         if mode_droits not in ("fichier", "confluence"):

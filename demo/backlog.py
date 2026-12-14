@@ -65,7 +65,7 @@ BACKLOG = [
           "Une question déjà signalée ajoute un commentaire au lieu d'un doublon."]),
     ]),
     ("SharePoint et OneDrive", [
-        ("Synchroniser une bibliothèque de documents par Microsoft Graph", "a faire",
+        ("Synchroniser une bibliothèque de documents par Microsoft Graph", "en cours",
          "En tant qu'administrateur, je veux que les documents SharePoint soient aussi interrogeables.",
          ["Synchro incrémentale par requête delta de Graph.",
           "Les droits du fichier (groupes Entra ID) suivent chaque passage."]),

@@ -20,12 +20,25 @@ debut = time.perf_counter()
 connecteur = ConnecteurConfluence(client_atlassian(), ESPACES_SUIVIS, mode_droits(), lire_yaml("droits.yaml"))
 index = Index(CHEMIN_INDEX)
 rapport = synchroniser(connecteur, index)
+print(f"Confluence : {rapport.resume()}")
+
+sp = lire_yaml("sharepoint.yaml")
+if sp.get("hote"):
+    from assistant_doc.microsoft import client_graph
+    from assistant_doc.sharepoint import ConnecteurSharePoint, trouver_bibliotheque
+
+    graph = client_graph()
+    drive = trouver_bibliotheque(graph, sp["hote"], sp["site"], sp["bibliotheque"])
+    connecteur_sp = ConnecteurSharePoint(graph, drive, sp["nom_affiche"], sp.get("groupes", {}),
+                                         CHEMIN_INDEX.parent / "etat_sharepoint.json")
+    print(f"SharePoint : {synchroniser(connecteur_sp, index).resume()}")
+else:
+    print("SharePoint : non configuré (config/sharepoint.yaml), ignoré")
 textes = [texte_a_vectoriser(p.titre, p.texte) for p in index.passages.values()]
 vecteurs = Vecteurs(CHEMIN_VECTEURS)
 vecteurs.garder(textes)
 nouveaux = vecteurs.completer(textes, VectoriseurVoyage())
 vecteurs.enregistrer()
 print(f"Droits lus depuis : {connecteur.mode_droits}")
-print(f"Documents (pages et pièces jointes) : {rapport.resume()}")
 print(f"Vecteurs : {nouveaux} passage(s) vectorisé(s), les autres déjà connus")
 print(f"Index : {len(index.versions)} documents, {len(index.passages)} passages ({time.perf_counter() - debut:.1f} s)")

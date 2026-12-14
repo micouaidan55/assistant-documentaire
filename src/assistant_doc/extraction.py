@@ -56,3 +56,38 @@ def resume_methode(pages: list[PageExtraite]) -> tuple[str, float | None]:
     methode = methodes.pop() if len(methodes) == 1 else "mixte"
     confiances = [p.confiance for p in pages if p.confiance is not None]
     return methode, (min(confiances) if confiances else None)
+
+
+def extraire_docx(octets: bytes) -> list[PageExtraite]:
+    """Fichier Word : paragraphes (les titres marqués « ## ») puis tableaux, ligne par ligne."""
+    from docx import Document as DocumentWord
+
+    doc = DocumentWord(io.BytesIO(octets))
+    lignes = []
+    for par in doc.paragraphs:
+        texte = par.text.strip()
+        if texte:
+            titre = (par.style.name or "").lower().startswith(("heading", "titre"))
+            lignes.append(("## " if titre else "") + texte)
+    for tableau in doc.tables:
+        for rangee in tableau.rows:
+            cellules = [c.text.strip() for c in rangee.cells]
+            if any(cellules):
+                lignes.append(" | ".join(cellules))
+    return [PageExtraite(1, "\n".join(lignes), "texte")]
+
+
+TYPES_PRIS_EN_CHARGE = {
+    "application/pdf": extraire_pdf,
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": extraire_docx,
+}
+
+
+def extraire_fichier(type_mime: str, octets: bytes) -> list[PageExtraite]:
+    if type_mime in ("text/plain", "text/markdown"):
+        return [PageExtraite(1, octets.decode("utf-8", errors="replace").strip(), "texte")]
+    return TYPES_PRIS_EN_CHARGE[type_mime](octets)
+
+
+def pris_en_charge(type_mime: str | None) -> bool:
+    return type_mime in TYPES_PRIS_EN_CHARGE or type_mime in ("text/plain", "text/markdown")

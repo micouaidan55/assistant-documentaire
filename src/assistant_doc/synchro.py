@@ -23,17 +23,19 @@ class Rapport:
 def synchroniser(connecteur, index: Index) -> Rapport:
     r = Rapport()
     etat = connecteur.etat()  # id → (version, droits)
+    source = getattr(connecteur, "source", "confluence")
+    deja = set(index.documents_de(source))  # chaque source ne touche qu'à ses propres documents
 
-    # 1. Pages disparues de la source : on retire leurs passages.
-    for doc_id in [d for d in index.versions if d not in etat]:
+    # 1. Documents disparus de la source : on retire leurs passages.
+    for doc_id in [d for d in deja if d not in etat]:
         index.retirer_document(doc_id)
         r.supprimes.append(doc_id)
 
     # 2. Pages nouvelles ou modifiées : on les télécharge et on les redécoupe.
-    a_telecharger = {d for d, (v, _) in etat.items() if index.versions.get(d) != v}
+    a_telecharger = {d for d, (v, _) in etat.items() if d not in deja or index.versions.get(d) != v}
     for doc in connecteur.documents(seulement=a_telecharger):
-        (r.modifies if doc.id in index.versions else r.ajoutes).append(doc.id)
-        index.ajouter(doc.id, doc.version, decouper(doc))
+        (r.modifies if doc.id in deja else r.ajoutes).append(doc.id)
+        index.ajouter(doc.id, doc.version, decouper(doc), source)
 
     # 3. Pages inchangées : on remet quand même leurs droits à jour.
     for doc_id, (_, acces) in etat.items():

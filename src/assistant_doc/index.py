@@ -24,10 +24,12 @@ class Index:
     def __init__(self, chemin: Path | None = None):
         self.chemin = chemin
         self.passages: dict[str, Passage] = {}
-        self.versions: dict[str, int] = {}  # document → version indexée
+        self.versions: dict[str, int | str] = {}  # document → version indexée
+        self.sources: dict[str, str] = {}  # document → source (« confluence », « sharepoint »)
         if chemin and chemin.exists():
             d = json.loads(chemin.read_text())
             self.versions = d["versions"]
+            self.sources = d.get("sources") or {doc: "confluence" for doc in self.versions}
             for p in d["passages"]:
                 p["acces"] = _acces_depuis_json(p["acces"])
                 self.passages[p["id"]] = Passage(**p)
@@ -36,12 +38,18 @@ class Index:
         for pid in [pid for pid, p in self.passages.items() if p.document_id == document_id]:
             del self.passages[pid]
         self.versions.pop(document_id, None)
+        self.sources.pop(document_id, None)
 
-    def ajouter(self, document_id: str, version: int, passages: list[Passage]) -> None:
+    def ajouter(self, document_id: str, version: int | str, passages: list[Passage],
+                source: str = "confluence") -> None:
         self.retirer_document(document_id)
         for p in passages:
             self.passages[p.id] = p
         self.versions[document_id] = version
+        self.sources[document_id] = source
+
+    def documents_de(self, source: str) -> list[str]:
+        return [d for d, s in self.sources.items() if s == source]
 
     def changer_acces(self, document_id: str, acces: Acces) -> bool:
         change = False
@@ -61,6 +69,6 @@ class Index:
             d["acces"] = _acces_vers_json(p.acces)
             passages.append(d)
         provisoire = self.chemin.with_suffix(".tmp")
-        provisoire.write_text(json.dumps({"versions": self.versions, "passages": passages},
+        provisoire.write_text(json.dumps({"versions": self.versions, "sources": self.sources, "passages": passages},
                                          ensure_ascii=False, indent=1))
         provisoire.replace(self.chemin)

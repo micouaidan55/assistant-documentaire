@@ -1,0 +1,13 @@
+# Bibliothèque SharePoint à synchroniser. Laisser « hote » vide tant qu'il n'y a pas d'accès Microsoft :
+# la synchro ne lit alors que Confluence.
+hote: ""                      # ex. : atelierlumiere.sharepoint.com
+site: ""                      # ex. : sites/RH
+bibliotheque: "Documents"     # nom de la bibliothèque de documents (« Documents » par défaut)
+nom_affiche: "SharePoint RH"  # comment l'espace apparaît dans les réponses
+
+# Groupes Microsoft (Entra ID ou groupes SharePoint) → groupes de l'assistant.
+# Un groupe absent d'ici ne donne accès à rien dans l'assistant (refus par défaut).
+groupes:
+  "Équipe RH": rh
+  "Comité de direction": direction
+  "Tous les salariés": tous
