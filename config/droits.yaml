@@ -1,0 +1,12 @@
+# Qui peut lire chaque espace Confluence.
+#
+# Pourquoi ce fichier : l'offre gratuite de Confluence ne permet pas de fermer
+# un espace. On décrit donc ici les droits qu'on aurait réglés dans Confluence.
+# Avec une offre payante, on met SOURCE_DROITS=confluence dans .env et
+# l'assistant lit les vrais droits par l'API (voir src/assistant_doc/droits.py).
+#
+# « tous » veut dire : tout utilisateur de l'entreprise.
+espaces:
+  TOUS: [tous]
+  RH: [rh]
+  DIR: [direction]

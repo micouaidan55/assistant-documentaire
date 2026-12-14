@@ -1,0 +1,12 @@
+# Utilisateurs de démo et leurs groupes (inventés).
+# En entreprise, ces groupes viennent de l'annuaire (Microsoft Entra ID, Atlassian).
+utilisateurs:
+  paul:
+    nom: Paul, technicien d'atelier
+    groupes: [tous]
+  camille:
+    nom: Camille, chargée RH
+    groupes: [tous, rh]
+  sophie:
+    nom: Sophie, directrice générale
+    groupes: [tous, direction]
