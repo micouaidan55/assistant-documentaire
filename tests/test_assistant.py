@@ -127,3 +127,21 @@ def test_citation_pointe_vers_la_page(base):
     r = _assistant(base, ClaudeFactice()).repondre(U["paul"], "Combien de jours de télétravail ?")
     assert r.citations[0].titre == "Télétravail" and r.citations[0].url.startswith("https://x/TOUS/")
     assert r.cout_usd > 0 and SEUIL_REFUS == 0.5
+
+
+def test_refus_signale_dans_jira_si_demande(base):
+    class Signaleur:
+        def __init__(self):
+            self.appels = []
+
+        def signaler(self, question, utilisateur, raison):
+            self.appels.append((question, utilisateur.identifiant))
+            return "SCRUM-99", True
+
+    index, vecteurs = base
+    sig = Signaleur()
+    a = Assistant(index, vecteurs, VectoriseurFactice(), ReclasseurFactice(), ClaudeFactice(),
+                  consigne="c", signaleur=sig)
+    assert a.repondre(U["paul"], "Quel est le budget formation 2027 ?").ticket == "SCRUM-99"
+    assert a.repondre(U["paul"], "Combien de jours de télétravail ?").ticket is None  # réponse trouvée
+    assert sig.appels == [("Quel est le budget formation 2027 ?", "paul")]

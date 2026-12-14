@@ -26,15 +26,24 @@ class Reponse:
     appel_claude: bool = False
     cout_usd: float = 0.0
     duree_s: float = 0.0
+    ticket: str | None = None  # ticket Jira « document manquant », si signalé
 
 
 class Assistant:
-    def __init__(self, index: Index, vecteurs, vectoriseur, reclasseur, client, consigne: str | None = None):
+    def __init__(self, index: Index, vecteurs, vectoriseur, reclasseur, client, consigne: str | None = None,
+                 signaleur=None):
+        self.signaleur = signaleur  # SignaleurJira, ou None pour ne rien signaler
         self.index, self.vecteurs = index, vecteurs
         self.vectoriseur, self.reclasseur, self.client = vectoriseur, reclasseur, client
         self.consigne = consigne or (CONFIG / "consigne.md").read_text()
 
     def repondre(self, utilisateur: Utilisateur, question: str) -> Reponse:
+        r = self._repondre(utilisateur, question)
+        if r.refus and self.signaleur:
+            r.ticket, _ = self.signaleur.signaler(question, utilisateur, r.raison_refus or "")
+        return r
+
+    def _repondre(self, utilisateur: Utilisateur, question: str) -> Reponse:
         debut = time.perf_counter()
         question = question.strip()[:1000]
         notes = chercher_hybride(self.index, self.vecteurs, utilisateur, question, self.vectoriseur, self.reclasseur)
@@ -57,12 +66,16 @@ class Assistant:
         )
 
 
-def charger_assistant() -> Assistant:
+def charger_assistant(signaler: bool = False) -> Assistant:
     import anthropic
 
-    from .config import CHEMIN_INDEX, CHEMIN_VECTEURS
+    from .atlassian import client_atlassian
+    from .lacunes import SignaleurJira
+
+    from .config import CHEMIN_INDEX, CHEMIN_VECTEURS, PROJET_JIRA
     from .reclassement import ReclasseurVoyage
     from .vecteurs import Vecteurs, VectoriseurVoyage
 
     return Assistant(Index(CHEMIN_INDEX), Vecteurs(CHEMIN_VECTEURS), VectoriseurVoyage(), ReclasseurVoyage(),
-                     anthropic.Anthropic())
+                     anthropic.Anthropic(),
+                     signaleur=SignaleurJira(client_atlassian(), PROJET_JIRA) if signaler else None)

@@ -13,6 +13,7 @@ CONFIG = RACINE / "config"
 CHEMIN_INDEX = RACINE / "data" / "index.json"
 CHEMIN_VECTEURS = RACINE / "data" / "vecteurs.npz"
 ESPACES_SUIVIS = ["TOUS", "RH", "DIR"]
+PROJET_JIRA = "SCRUM"  # projet Jira « Équipe RH »
 
 
 def lire_yaml(nom: str) -> dict:

@@ -14,6 +14,7 @@ ESPACES = [
             {
                 "titre": "Règlement intérieur : horaires et absences",
                 "etiquettes": ["rh", "reglement"],
+                "pieces_jointes": ["consignes-incendie-scan.pdf"],
                 "corps": """
 <h2>Horaires</h2>
 <p>L'atelier est ouvert de 8 h à 17 h du lundi au vendredi. Les bureaux suivent un horaire variable : présence obligatoire de 10 h à 12 h et de 14 h à 16 h.</p>
@@ -53,6 +54,7 @@ ESPACES = [
             {
                 "titre": "Accueil des nouveaux arrivants",
                 "etiquettes": ["rh", "accueil"],
+                "pieces_jointes": ["charte-informatique.pdf"],
                 "corps": """
 <p>Le premier jour, le nouvel arrivant est accueilli par son responsable à 9 h. Il reçoit son badge, son ordinateur et une visite de l'atelier avec le responsable sécurité.</p>
 <p>Un parrain ou une marraine l'accompagne pendant sa période d'essai. Un point est fait à un mois et à trois mois.</p>
@@ -68,6 +70,7 @@ ESPACES = [
             {
                 "titre": "Grille des salaires 2027",
                 "etiquettes": ["rh", "salaires", "confidentiel"],
+                "pieces_jointes": ["accord-participation-scan.pdf"],
                 "corps": """
 <table>
 <tr><th>Poste</th><th>Salaire brut mensuel à l'embauche</th></tr>

@@ -1,6 +1,7 @@
 """Pose une question au nom d'une personne de la démo et montre la réponse citée.
 
 Lance : uv run python scripts/demander.py camille "Quel est le budget formation ?"
+        uv run python scripts/demander.py paul "question" --signaler   (refus → ticket Jira « document manquant »)
         uv run python scripts/demander.py camille "budget formation" --sans-claude   (passages seulement, gratuit)
 """
 
@@ -28,7 +29,7 @@ if "--sans-claude" in sys.argv:
 
 from assistant_doc.assistant import charger_assistant  # noqa: E402
 
-r = charger_assistant().repondre(u, question)
+r = charger_assistant(signaler="--signaler" in sys.argv).repondre(u, question)
 print(f"{u.nom} (groupes : {', '.join(sorted(u.groupes))})\nQuestion : {question}\n")
 print(r.texte + "\n")
 for i, c in enumerate(r.citations, 1):
@@ -36,4 +37,6 @@ for i, c in enumerate(r.citations, 1):
 print(f"\nPassages reçus par Claude : " + (", ".join(f"{p.espace}/{p.titre} ({n:.2f})" for p, n in r.passages) or "aucun"))
 if r.refus:
     print(f"Refus : {r.raison_refus}")
+if r.ticket:
+    print(f"Ticket Jira « document manquant » : {r.ticket}")
 print(f"Claude appelé : {'oui' if r.appel_claude else 'non'} · coût {r.cout_usd:.4f} $ · {r.duree_s:.1f} s")

@@ -1,5 +1,7 @@
 """La synchro ne retélécharge que ce qui a changé, retire ce qui a disparu, et suit les droits."""
 
+from pathlib import Path
+
 import httpx
 
 from assistant_doc.confluence import ConnecteurConfluence
@@ -7,6 +9,7 @@ from assistant_doc.index import Index
 from assistant_doc.modeles import Document
 from assistant_doc.synchro import synchroniser
 
+PDF_TEXTE = Path(__file__).resolve().parents[1] / "demo" / "pieces_jointes" / "charte-informatique.pdf"
 TOUS, RH = [frozenset({"tous"})], [frozenset({"rh"})]
 
 
@@ -59,7 +62,7 @@ def test_cycle_complet(tmp_path):
     assert relu.passages["confluence:1:0"].acces == RH
 
 
-def _transport(pages_espace: list[dict]):
+def _transport(pages_espace: list[dict], pieces: dict | None = None, telecharges: list | None = None):
     """Faux Confluence : un espace, des pages sur deux pages de résultats, une restriction héritée."""
 
     def repondre(req: httpx.Request) -> httpx.Response:
@@ -82,6 +85,13 @@ def _transport(pages_espace: list[dict]):
             groupes = [{"name": "direction"}] if "/100/" in chemin else []
             return httpx.Response(200, json={"restrictions": {"user": {"results": []},
                                                               "group": {"results": groupes}}})
+        if chemin.endswith("/attachments"):
+            id_page = chemin.split("/")[-2]
+            return httpx.Response(200, json={"results": (pieces or {}).get(id_page, [])})
+        if chemin.startswith("/wiki/download/"):
+            if telecharges is not None:
+                telecharges.append(chemin)
+            return httpx.Response(200, content=PDF_TEXTE.read_bytes())
         if chemin.endswith("/labels"):
             return httpx.Response(200, json={"results": [{"name": "confidentiel"}]})
         if chemin == "/wiki/rest/api/user":
@@ -109,3 +119,29 @@ def test_connecteur_lit_les_vrais_droits_et_les_restrictions_heritees():
     assert docs["101"].etiquettes == ["confidentiel"] and docs["101"].auteur == "Camille"
     assert docs["101"].url == "https://exemple.atlassian.net/wiki/spaces/RH/pages/101"
     assert c.etat()["101"] == (1, [rh, direction])
+
+
+def test_piece_jointe_pdf_lue_avec_les_droits_de_sa_page():
+    pages = [{"id": "100", "title": "Accueil", "version": {"number": 1, "authorId": "a"},
+              "body": {"storage": {"value": "<p>Bienvenue</p>"}}, "_links": {"webui": "/p/100"}}]
+    pieces = {"100": [
+        {"id": "att7", "title": "charte.pdf", "mediaType": "application/pdf", "version": {"number": 2},
+         "downloadLink": "/download/attachments/100/charte.pdf", "_links": {"webui": "/a/7"}},
+        {"id": "att8", "title": "photo.png", "mediaType": "image/png", "version": {"number": 1},
+         "downloadLink": "/download/attachments/100/photo.png"},
+    ]}
+    telecharges = []
+    client = httpx.Client(base_url="https://exemple.atlassian.net",
+                          transport=_transport(pages, pieces, telecharges))
+    c = ConnecteurConfluence(client, ["RH"], mode_droits="confluence")
+
+    etat = c.etat()
+    assert set(etat) == {"100", "att7"}  # l'image n'est pas suivie
+    assert etat["att7"][1] == etat["100"][1]  # mêmes droits que la page
+
+    # Seule la pièce jointe a changé : on ne télécharge qu'elle, pas la page.
+    docs = list(c.documents(seulement={"att7"}))
+    assert [d.id for d in docs] == ["att7"] and len(telecharges) == 1
+    pj = docs[0]
+    assert pj.titre == "Accueil › charte.pdf" and pj.extraction == "texte" and pj.page_parente == "100"
+    assert "VPN" in pj.texte and pj.version == 2

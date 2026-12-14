@@ -83,7 +83,7 @@ def _limiter(section: str, taille: int) -> list[str]:
 
 
 def decouper(doc: Document, taille: int = TAILLE_MAX) -> list[Passage]:
-    texte = html_vers_texte(doc.contenu_html)
+    texte = doc.texte if doc.texte is not None else html_vers_texte(doc.contenu_html)
     morceaux = [m for s in _sections(texte) for m in _limiter(s, taille)]
     return [
         Passage(
@@ -99,6 +99,8 @@ def decouper(doc: Document, taille: int = TAILLE_MAX) -> list[Passage]:
             auteur=doc.auteur,
             etiquettes=list(doc.etiquettes),
             acces=list(doc.acces),
+            extraction=doc.extraction,
+            confiance_ocr=doc.confiance_ocr,
         )
         for i, m in enumerate(morceaux)
     ]

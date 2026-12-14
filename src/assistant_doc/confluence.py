@@ -9,7 +9,10 @@ from .droits import (
     acces_depuis_permissions_espace,
     verrou_restriction_page,
 )
+from .extraction import extraire_pdf, resume_methode
 from .modeles import Acces, Document
+
+TYPES_LUS = {"application/pdf"}  # pièces jointes lues ; les autres (images, tableurs…) sont ignorées
 
 
 class ConnecteurConfluence:
@@ -97,8 +100,41 @@ class ConnecteurConfluence:
         for espace in self._lister_espaces():
             acces_espace = self._acces_espace(espace)
             for p in self._tout(f"/wiki/api/v2/spaces/{espace['id']}/pages", {"limit": 250}):
-                res[p["id"]] = (p["version"]["number"], self._acces_page(p, acces_espace))
+                acces = self._acces_page(p, acces_espace)
+                res[p["id"]] = (p["version"]["number"], acces)
+                # Une pièce jointe a les droits de sa page : qui ne voit pas la page ne voit pas le PDF.
+                for a in self._pieces_jointes(p["id"]):
+                    res[a["id"]] = (a["version"]["number"], acces)
         return res
+
+    def _pieces_jointes(self, id_page: str) -> list[dict]:
+        return [a for a in self._tout(f"/wiki/api/v2/pages/{id_page}/attachments", {"limit": 250})
+                if a.get("mediaType") in TYPES_LUS]
+
+    def _document_piece_jointe(self, a: dict, page: Document) -> Document:
+        r = self.c.get("/wiki" + a["downloadLink"], follow_redirects=True)
+        r.raise_for_status()
+        pages = extraire_pdf(r.content)
+        methode, confiance = resume_methode(pages)
+        texte = "\n".join(p.texte for p in pages) if len(pages) == 1 else \
+            "\n".join(f"[page {p.numero}]\n{p.texte}" for p in pages)
+        return Document(
+            source="confluence",
+            id=a["id"],
+            titre=f"{page.titre} › {a['title']}",
+            contenu_html="",
+            url=str(self.c.base_url).rstrip("/") + "/wiki" + a.get("_links", {}).get("webui", ""),
+            espace=page.espace,
+            version=a["version"]["number"],
+            modifie_le=a["version"].get("createdAt", ""),
+            auteur=self._auteur(a["version"].get("authorId")),
+            etiquettes=list(page.etiquettes),
+            acces=list(page.acces),
+            texte=texte,
+            extraction=methode,
+            confiance_ocr=confiance,
+            page_parente=page.id,
+        )
 
     def _lister_espaces(self) -> list[dict]:
         return list(self._tout("/wiki/api/v2/spaces", {"keys": ",".join(self.espaces), "limit": 250}))
@@ -110,19 +146,27 @@ class ConnecteurConfluence:
             pages = self._tout(f"/wiki/api/v2/spaces/{espace['id']}/pages",
                                {"limit": 250, "body-format": "storage"})
             for p in pages:
-                if seulement is not None and p["id"] not in seulement:
+                pieces = [a for a in self._pieces_jointes(p["id"]) if seulement is None or a["id"] in seulement]
+                if seulement is not None and p["id"] not in seulement and not pieces:
                     continue
-                etiquettes = [e["name"] for e in self._tout(f"/wiki/api/v2/pages/{p['id']}/labels")]
-                yield Document(
-                    source="confluence",
-                    id=p["id"],
-                    titre=p["title"],
-                    contenu_html=p.get("body", {}).get("storage", {}).get("value", ""),
-                    url=str(self.c.base_url).rstrip("/") + "/wiki" + p.get("_links", {}).get("webui", ""),
-                    espace=espace["key"],
-                    version=p["version"]["number"],
-                    modifie_le=p["version"].get("createdAt", ""),
-                    auteur=self._auteur(p["version"].get("authorId")),
-                    etiquettes=etiquettes,
-                    acces=self._acces_page(p, acces_espace),
-                )
+                doc = self._document_page(p, espace, acces_espace)
+                if seulement is None or p["id"] in seulement:
+                    yield doc
+                for a in pieces:
+                    yield self._document_piece_jointe(a, doc)
+
+    def _document_page(self, p: dict, espace: dict, acces_espace: Acces) -> Document:
+        etiquettes = [e["name"] for e in self._tout(f"/wiki/api/v2/pages/{p['id']}/labels")]
+        return Document(
+            source="confluence",
+            id=p["id"],
+            titre=p["title"],
+            contenu_html=p.get("body", {}).get("storage", {}).get("value", ""),
+            url=str(self.c.base_url).rstrip("/") + "/wiki" + p.get("_links", {}).get("webui", ""),
+            espace=espace["key"],
+            version=p["version"]["number"],
+            modifie_le=p["version"].get("createdAt", ""),
+            auteur=self._auteur(p["version"].get("authorId")),
+            etiquettes=etiquettes,
+            acces=self._acces_page(p, acces_espace),
+        )

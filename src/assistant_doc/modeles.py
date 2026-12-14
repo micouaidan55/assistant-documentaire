@@ -25,6 +25,11 @@ class Document:
     auteur: str
     etiquettes: list[str] = field(default_factory=list)
     acces: Acces = field(default_factory=list)
+    # Pour une pièce jointe : texte déjà extrait (contenu_html reste vide), et comment il l'a été.
+    texte: str | None = None
+    extraction: str = "html"  # "html", "texte" (PDF numérique), "ocr" (PDF scanné) ou "mixte"
+    confiance_ocr: float | None = None
+    page_parente: str | None = None  # pour une pièce jointe : identifiant de sa page
 
 
 @dataclass
@@ -43,6 +48,8 @@ class Passage:
     auteur: str
     etiquettes: list[str]
     acces: Acces
+    extraction: str = "html"
+    confiance_ocr: float | None = None
 
 
 @dataclass
