@@ -4,7 +4,10 @@ Lance : uv run uvicorn app.formulaire:app --port 8590   puis ouvrir http://local
 """
 
 import html
+import secrets
 import sys
+import threading
+from collections import OrderedDict
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -12,12 +15,35 @@ sys.path.insert(0, str(RACINE / "src"))
 
 from fastapi import FastAPI, Form  # noqa: E402
 from fastapi.responses import HTMLResponse  # noqa: E402
+from fastapi import HTTPException  # noqa: E402
 
 from assistant_doc.config import PROJET_JIRA  # noqa: E402
 from assistant_doc.demandes import Demande, traiter  # noqa: E402
 
 app = FastAPI(title="Demandes d'amélioration")
 LONGUEUR_MAX = 2000
+
+# Un envoi = un ticket, même si la personne reclique ou si le navigateur renvoie le formulaire.
+# Chaque affichage du formulaire porte un jeton unique ; un jeton déjà reçu renvoie le même
+# ticket au lieu d'en créer un autre, y compris pendant que le premier envoi est encore en cours.
+# (Le serveur continue son travail même quand le navigateur abandonne la page : sans ce jeton,
+# chaque clic impatient créait un ticket de plus.)
+_VERROU = threading.Lock()
+_ENVOIS: "OrderedDict[str, dict]" = OrderedDict()
+_MAX_JETONS = 1000
+ATTENTE_MAX_S = 120
+
+
+def _reserver(jeton: str) -> tuple[dict, bool]:
+    """(envoi, premier ?) : le premier envoi d'un jeton fait le travail, les suivants l'attendent."""
+    with _VERROU:
+        if jeton in _ENVOIS:
+            return _ENVOIS[jeton], False
+        envoi = {"fini": threading.Event(), "page": None}
+        _ENVOIS[jeton] = envoi
+        while len(_ENVOIS) > _MAX_JETONS:
+            _ENVOIS.popitem(last=False)
+        return envoi, True
 
 STYLE = """
 <style>
@@ -50,7 +76,8 @@ def formulaire() -> HTMLResponse:
 <h1>Proposer une amélioration</h1>
 <p class="chapo">Assistant documentaire d'Atelier Lumière. Votre demande arrive chez le Product Owner,
 qui la lit et décide de la suite. Ne mettez pas d'information personnelle.</p>
-<form method="post" action="/envoyer">
+<form method="post" action="/envoyer" id="formulaire">
+  <input type="hidden" name="jeton" value="{jeton}">
   <label for="equipe">Votre équipe</label>
   <select id="equipe" name="equipe" required>
     <option>Atelier</option><option>Bureau d'études</option><option>Service client</option>
@@ -65,13 +92,43 @@ qui la lit et décide de la suite. Ne mettez pas d'information personnelle.</p>
     <option value="faible">Un peu</option><option value="normale" selected>Souvent</option>
     <option value="forte">Tous les jours</option>
   </select>
-  <button type="submit">Envoyer ma demande</button>
-</form>""")
+  <button type="submit" id="envoyer">Envoyer ma demande</button>
+  <p class="note" id="attente" hidden>Envoi en cours : la demande est lue et préparée pour le Product Owner,
+  cela prend 10 à 30 secondes. Inutile de recliquer.</p>
+</form>
+<script>
+  document.getElementById("formulaire").addEventListener("submit", () => {
+    const bouton = document.getElementById("envoyer");
+    bouton.disabled = true;
+    bouton.textContent = "Envoi en cours…";
+    document.getElementById("attente").hidden = false;
+  });
+</script>""".replace("{jeton}", secrets.token_urlsafe(16)))
 
 
 @app.post("/envoyer")
 def envoyer(equipe: str = Form(...), besoin: str = Form(...), exemple: str = Form(""),
-            urgence: str = Form("normale")) -> HTMLResponse:
+            urgence: str = Form("normale"), jeton: str = Form("")) -> HTMLResponse:
+    if not 10 <= len(jeton) <= 64:
+        raise HTTPException(400, "Formulaire expiré : rechargez la page puis renvoyez votre demande.")
+    envoi, premier = _reserver(jeton)
+    if not premier:
+        if not envoi["fini"].wait(ATTENTE_MAX_S) or envoi["page"] is None:
+            return page("<h1>Demande déjà reçue</h1><p class='chapo'>Votre demande est en cours de traitement. "
+                        "Inutile de la renvoyer.</p>")
+        return envoi["page"]
+    try:
+        envoi["page"] = _traiter(equipe, besoin, exemple, urgence)
+        return envoi["page"]
+    except Exception:
+        with _VERROU:  # en cas d'échec, le même formulaire pourra être renvoyé
+            _ENVOIS.pop(jeton, None)
+        raise
+    finally:
+        envoi["fini"].set()
+
+
+def _traiter(equipe: str, besoin: str, exemple: str, urgence: str) -> HTMLResponse:
     import anthropic
 
     from assistant_doc.atlassian import client_atlassian

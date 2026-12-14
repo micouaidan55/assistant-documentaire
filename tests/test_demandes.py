@@ -113,17 +113,68 @@ def test_lecture_du_csv_de_demo():
     assert demandes[3].exemple == "" and demandes[0].source == "import reponses_formulaire.csv"
 
 
-def test_formulaire_web_affiche_et_depose(monkeypatch):
+def _formulaire(monkeypatch, claude_lent: float = 0.0):
+    import re
+    import time
+
     from fastapi.testclient import TestClient
 
     import app.formulaire as f
 
     jira = FauxJira()
     monkeypatch.setattr("assistant_doc.atlassian.client_atlassian", lambda: client(jira))
-    monkeypatch.setattr("anthropic.Anthropic", lambda: ClaudeFactice(brouillon(besoin_reel="<b>x</b>")))
-    c = TestClient(f.app)
-    assert "Proposer une amélioration" in c.get("/").text
-    r = c.post("/envoyer", data={"equipe": "Atelier", "besoin": "Les notices", "urgence": "piratage"})
+
+    def claude():
+        c = ClaudeFactice(brouillon(besoin_reel="<b>x</b>"))
+        lent = c._create
+
+        def create(**p):
+            time.sleep(claude_lent)
+            return lent(**p)
+        c.messages = NS(create=create)
+        return c
+    monkeypatch.setattr("anthropic.Anthropic", claude)
+    web = TestClient(f.app)
+    accueil = web.get("/").text
+    jeton = re.search(r'name="jeton" value="([^"]+)"', accueil).group(1)
+    return web, jira, accueil, jeton
+
+
+DONNEES = {"equipe": "Atelier", "besoin": "Les notices", "urgence": "piratage"}
+
+
+def test_formulaire_web_affiche_et_depose(monkeypatch):
+    web, jira, accueil, jeton = _formulaire(monkeypatch)
+    assert "Proposer une amélioration" in accueil and "Inutile de recliquer" in accueil
+    r = web.post("/envoyer", data={**DONNEES, "jeton": jeton})
     assert r.status_code == 200 and "SCRUM-101" in r.text
     assert "&lt;b&gt;x&lt;/b&gt;" in r.text  # le texte est échappé, pas interprété
     assert len(jira.crees) == 1
+
+
+def test_chaque_affichage_a_son_jeton(monkeypatch):
+    web, _, _, jeton = _formulaire(monkeypatch)
+    assert jeton not in web.get("/").text
+
+
+def test_envoi_sans_jeton_refuse(monkeypatch):
+    web, jira, _, _ = _formulaire(monkeypatch)
+    assert web.post("/envoyer", data=DONNEES).status_code == 400 and jira.crees == []
+
+
+def test_renvoyer_le_meme_formulaire_ne_cree_pas_de_second_ticket(monkeypatch):
+    web, jira, _, jeton = _formulaire(monkeypatch)
+    r1 = web.post("/envoyer", data={**DONNEES, "jeton": jeton})
+    r2 = web.post("/envoyer", data={**DONNEES, "jeton": jeton})
+    assert len(jira.crees) == 1 and "SCRUM-101" in r1.text and "SCRUM-101" in r2.text
+
+
+def test_clics_repetes_pendant_le_traitement_un_seul_ticket(monkeypatch):
+    """Le cas réel du 14/12 : 14 tickets pour une demande, parce que la personne recliquait pendant l'attente."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    web, jira, _, jeton = _formulaire(monkeypatch, claude_lent=0.5)
+    with ThreadPoolExecutor(8) as pool:
+        reponses = list(pool.map(lambda _: web.post("/envoyer", data={**DONNEES, "jeton": jeton}), range(8)))
+    assert len(jira.crees) == 1
+    assert all(r.status_code == 200 and "SCRUM-101" in r.text for r in reponses)
