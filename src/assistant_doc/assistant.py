@@ -10,9 +10,10 @@ from .recherche import chercher_hybride
 from .reponse import Citation, generer
 
 # Sous cette note du reclasseur, aucun passage n'est jugé assez proche : on refuse sans appeler Claude.
-# Valeur de départ reprise du moteur assistant-rh-pme (0,56, calibrée sur 53 questions de droit du travail),
-# arrondie à 0,5 ; elle n'est PAS calibrée sur ce corpus (pas encore de jeu de questions).
-SEUIL_REFUS = 0.5
+# Calibrée le 14/12/2026 sur la moitié « reglage » du jeu evals/questions.yaml (22 questions) : milieu de
+# l'intervalle qui garde toutes les questions répondables (note mini 0,86) et arrête toutes les autres
+# (note maxi 0,40). Vérifiée sur la moitié « test » : voir evals/README.md. Ancienne valeur : 0,5.
+SEUIL_REFUS = 0.63
 MESSAGE_REFUS = "Je ne trouve pas la réponse dans les documents que vous pouvez consulter."
 
 

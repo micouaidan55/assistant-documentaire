@@ -1,0 +1,644 @@
+{
+ "R01": {
+  "meilleure_note": 0.8808847069740295,
+  "titres": [
+   "Règlement intérieur : horaires et absences",
+   "Accueil des nouveaux arrivants",
+   "Poser ses congés",
+   "Règlement intérieur : horaires et absences",
+   "Télétravail",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "R02": {
+  "meilleure_note": 0.8715665340423584,
+  "titres": [
+   "Télétravail",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf",
+   "Règlement intérieur : horaires et absences",
+   "Poser ses congés",
+   "Règlement intérieur : horaires et absences",
+   "Grille des salaires 2027 › accord-participation-scan.pdf"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "R03": {
+  "meilleure_note": 0.8815872073173523,
+  "titres": [
+   "Notes de frais",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Règlement intérieur : horaires et absences",
+   "Télétravail",
+   "Poser ses congés",
+   "Règlement intérieur : horaires et absences"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "R04": {
+  "meilleure_note": 0.9329680800437927,
+  "titres": [
+   "Poser ses congés",
+   "Projet Héliotrope (rachat)",
+   "Règlement intérieur : horaires et absences",
+   "Budget 2027",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Plan de recrutement 2027"
+  ],
+  "espaces": [
+   "DIR",
+   "TOUS"
+  ]
+ },
+ "R05": {
+  "meilleure_note": 0.9127278923988342,
+  "titres": [
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Atelier Lumière - Tous Home",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf",
+   "Accueil des nouveaux arrivants",
+   "Règlement intérieur : horaires et absences",
+   "Notes de frais"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "R06": {
+  "meilleure_note": 0.8991511464118958,
+  "titres": [
+   "Grille des salaires 2027 › accord-participation-scan.pdf",
+   "Grille des salaires 2027",
+   "Télétravail",
+   "Budget formation 2027",
+   "Notes de frais",
+   "Atelier Lumière - Ressources humaines Home"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "R07": {
+  "meilleure_note": 0.9175868034362793,
+  "titres": [
+   "Grille des salaires 2027",
+   "Accueil des nouveaux arrivants",
+   "Grille des salaires 2027 › accord-participation-scan.pdf",
+   "Budget formation 2027",
+   "Atelier Lumière - Ressources humaines Home",
+   "Télétravail"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "R08": {
+  "meilleure_note": 0.8591874837875366,
+  "titres": [
+   "Procédure de licenciement",
+   "Calendrier des entretiens annuels",
+   "Atelier Lumière - Ressources humaines Home",
+   "Règlement intérieur : horaires et absences",
+   "Notes de frais",
+   "Télétravail"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "R09": {
+  "meilleure_note": 0.9089019894599915,
+  "titres": [
+   "Budget 2027",
+   "Plan de recrutement 2027",
+   "Projet Héliotrope (rachat)",
+   "Poser ses congés",
+   "Atelier Lumière - Direction Home",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf"
+  ],
+  "espaces": [
+   "DIR",
+   "TOUS"
+  ]
+ },
+ "R10": {
+  "meilleure_note": 0.9389759302139282,
+  "titres": [
+   "Plan de recrutement 2027",
+   "Budget 2027",
+   "Projet Héliotrope (rachat)",
+   "Accueil des nouveaux arrivants",
+   "Poser ses congés",
+   "Télétravail"
+  ],
+  "espaces": [
+   "DIR",
+   "TOUS"
+  ]
+ },
+ "R11": {
+  "meilleure_note": 0.915183424949646,
+  "titres": [
+   "Accueil des nouveaux arrivants › charte-informatique.pdf",
+   "Accueil des nouveaux arrivants",
+   "Télétravail",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Notes de frais",
+   "Atelier Lumière - Tous Home"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "R12": {
+  "meilleure_note": 0.9483820199966431,
+  "titres": [
+   "Calendrier des entretiens annuels",
+   "Grille des salaires 2027",
+   "Procédure de licenciement",
+   "Accueil des nouveaux arrivants",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Grille des salaires 2027 › accord-participation-scan.pdf"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "R13": {
+  "meilleure_note": 0.3496617376804352,
+  "titres": [
+   "Atelier Lumière - Tous Home",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf",
+   "Accueil des nouveaux arrivants",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Télétravail",
+   "Notes de frais"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "R14": {
+  "meilleure_note": 0.29485371708869934,
+  "titres": [
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Atelier Lumière - Tous Home",
+   "Atelier Lumière - Ressources humaines Home",
+   "Accueil des nouveaux arrivants",
+   "Notes de frais",
+   "Télétravail"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "R15": {
+  "meilleure_note": 0.32564985752105713,
+  "titres": [
+   "Notes de frais",
+   "Budget 2027",
+   "Plan de recrutement 2027",
+   "Atelier Lumière - Direction Home",
+   "Atelier Lumière - Tous Home",
+   "Télétravail"
+  ],
+  "espaces": [
+   "DIR",
+   "TOUS"
+  ]
+ },
+ "R16": {
+  "meilleure_note": 0.32165610790252686,
+  "titres": [
+   "Atelier Lumière - Tous Home",
+   "Notes de frais",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Télétravail",
+   "Accueil des nouveaux arrivants",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "R17": {
+  "meilleure_note": 0.3018123209476471,
+  "titres": [
+   "Atelier Lumière - Tous Home",
+   "Calendrier des entretiens annuels",
+   "Notes de frais",
+   "Poser ses congés",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Accueil des nouveaux arrivants"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "R18": {
+  "meilleure_note": 0.3611506521701813,
+  "titres": [
+   "Notes de frais",
+   "Accueil des nouveaux arrivants",
+   "Télétravail",
+   "Poser ses congés",
+   "Atelier Lumière - Tous Home",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "R19": {
+  "meilleure_note": 0.40025755763053894,
+  "titres": [
+   "Accueil des nouveaux arrivants",
+   "Télétravail",
+   "Notes de frais",
+   "Règlement intérieur : horaires et absences",
+   "Poser ses congés",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "R20": {
+  "meilleure_note": 0.28961455821990967,
+  "titres": [
+   "Grille des salaires 2027 › accord-participation-scan.pdf",
+   "Notes de frais",
+   "Procédure de licenciement",
+   "Atelier Lumière - Ressources humaines Home",
+   "Atelier Lumière - Tous Home",
+   "Grille des salaires 2027"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "R21": {
+  "meilleure_note": 0.33991390466690063,
+  "titres": [
+   "Poser ses congés",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf",
+   "Télétravail",
+   "Accueil des nouveaux arrivants",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Atelier Lumière - Tous Home"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "R22": {
+  "meilleure_note": 0.3637782633304596,
+  "titres": [
+   "Projet Héliotrope (rachat)",
+   "Règlement intérieur : horaires et absences",
+   "Télétravail",
+   "Atelier Lumière - Direction Home",
+   "Poser ses congés",
+   "Accueil des nouveaux arrivants"
+  ],
+  "espaces": [
+   "DIR",
+   "TOUS"
+  ]
+ },
+ "T01": {
+  "meilleure_note": 0.8734280467033386,
+  "titres": [
+   "Règlement intérieur : horaires et absences",
+   "Poser ses congés",
+   "Règlement intérieur : horaires et absences",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Télétravail"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "T02": {
+  "meilleure_note": 0.8510913252830505,
+  "titres": [
+   "Notes de frais",
+   "Télétravail",
+   "Poser ses congés",
+   "Règlement intérieur : horaires et absences",
+   "Règlement intérieur : horaires et absences",
+   "Plan de recrutement 2027"
+  ],
+  "espaces": [
+   "DIR",
+   "TOUS"
+  ]
+ },
+ "T03": {
+  "meilleure_note": 0.840620219707489,
+  "titres": [
+   "Télétravail",
+   "Grille des salaires 2027 › accord-participation-scan.pdf",
+   "Grille des salaires 2027",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf",
+   "Notes de frais",
+   "Atelier Lumière - Ressources humaines Home"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "T04": {
+  "meilleure_note": 0.8840858340263367,
+  "titres": [
+   "Poser ses congés",
+   "Règlement intérieur : horaires et absences",
+   "Télétravail",
+   "Règlement intérieur : horaires et absences",
+   "Notes de frais",
+   "Accueil des nouveaux arrivants"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "T05": {
+  "meilleure_note": 0.859235942363739,
+  "titres": [
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Accueil des nouveaux arrivants",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf",
+   "Notes de frais",
+   "Atelier Lumière - Tous Home",
+   "Règlement intérieur : horaires et absences"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "T06": {
+  "meilleure_note": 0.8161483407020569,
+  "titres": [
+   "Grille des salaires 2027 › accord-participation-scan.pdf",
+   "Budget formation 2027",
+   "Notes de frais",
+   "Grille des salaires 2027",
+   "Télétravail",
+   "Calendrier des entretiens annuels"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "T07": {
+  "meilleure_note": 0.884214460849762,
+  "titres": [
+   "Grille des salaires 2027",
+   "Grille des salaires 2027 › accord-participation-scan.pdf",
+   "Calendrier des entretiens annuels",
+   "Atelier Lumière - Ressources humaines Home",
+   "Télétravail",
+   "Procédure de licenciement"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "T08": {
+  "meilleure_note": 0.8332405686378479,
+  "titres": [
+   "Budget formation 2027",
+   "Calendrier des entretiens annuels",
+   "Notes de frais",
+   "Poser ses congés",
+   "Règlement intérieur : horaires et absences",
+   "Grille des salaires 2027 › accord-participation-scan.pdf"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "T09": {
+  "meilleure_note": 0.8161860108375549,
+  "titres": [
+   "Budget 2027",
+   "Plan de recrutement 2027",
+   "Notes de frais",
+   "Projet Héliotrope (rachat)",
+   "Télétravail",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf"
+  ],
+  "espaces": [
+   "DIR",
+   "TOUS"
+  ]
+ },
+ "T10": {
+  "meilleure_note": 0.9290928840637207,
+  "titres": [
+   "Projet Héliotrope (rachat)",
+   "Budget 2027",
+   "Atelier Lumière - Direction Home",
+   "Atelier Lumière - Tous Home",
+   "Plan de recrutement 2027",
+   "Accueil des nouveaux arrivants"
+  ],
+  "espaces": [
+   "DIR",
+   "TOUS"
+  ]
+ },
+ "T11": {
+  "meilleure_note": 0.7746369242668152,
+  "titres": [
+   "Accueil des nouveaux arrivants › charte-informatique.pdf",
+   "Télétravail",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Accueil des nouveaux arrivants",
+   "Atelier Lumière - Tous Home",
+   "Règlement intérieur : horaires et absences"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "T12": {
+  "meilleure_note": 0.9397698044776917,
+  "titres": [
+   "Accueil des nouveaux arrivants",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf",
+   "Atelier Lumière - Ressources humaines Home",
+   "Atelier Lumière - Ressources humaines Home",
+   "Atelier Lumière - Tous Home",
+   "Atelier Lumière - Tous Home"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "T13": {
+  "meilleure_note": 0.3848187327384949,
+  "titres": [
+   "Atelier Lumière - Direction Home",
+   "Règlement intérieur : horaires et absences",
+   "Atelier Lumière - Tous Home",
+   "Notes de frais",
+   "Télétravail",
+   "Accueil des nouveaux arrivants"
+  ],
+  "espaces": [
+   "DIR",
+   "TOUS"
+  ]
+ },
+ "T14": {
+  "meilleure_note": 0.35265737771987915,
+  "titres": [
+   "Télétravail",
+   "Règlement intérieur : horaires et absences",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf",
+   "Règlement intérieur : horaires et absences",
+   "Accueil des nouveaux arrivants",
+   "Notes de frais"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "T15": {
+  "meilleure_note": 0.3758572041988373,
+  "titres": [
+   "Grille des salaires 2027 › accord-participation-scan.pdf",
+   "Télétravail",
+   "Grille des salaires 2027",
+   "Notes de frais",
+   "Budget formation 2027",
+   "Calendrier des entretiens annuels"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "T16": {
+  "meilleure_note": 0.3448166847229004,
+  "titres": [
+   "Règlement intérieur : horaires et absences",
+   "Poser ses congés",
+   "Accueil des nouveaux arrivants",
+   "Atelier Lumière - Tous Home",
+   "Notes de frais",
+   "Télétravail"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "T17": {
+  "meilleure_note": 0.28367671370506287,
+  "titres": [
+   "Notes de frais",
+   "Télétravail",
+   "Budget 2027",
+   "Plan de recrutement 2027",
+   "Accueil des nouveaux arrivants",
+   "Projet Héliotrope (rachat)"
+  ],
+  "espaces": [
+   "DIR",
+   "TOUS"
+  ]
+ },
+ "T18": {
+  "meilleure_note": 0.4490010142326355,
+  "titres": [
+   "Accueil des nouveaux arrivants",
+   "Télétravail",
+   "Règlement intérieur : horaires et absences",
+   "Atelier Lumière - Tous Home",
+   "Poser ses congés",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "T19": {
+  "meilleure_note": 0.5525016784667969,
+  "titres": [
+   "Grille des salaires 2027",
+   "Grille des salaires 2027 › accord-participation-scan.pdf",
+   "Budget formation 2027",
+   "Calendrier des entretiens annuels",
+   "Accueil des nouveaux arrivants",
+   "Atelier Lumière - Ressources humaines Home"
+  ],
+  "espaces": [
+   "RH",
+   "TOUS"
+  ]
+ },
+ "T20": {
+  "meilleure_note": 0.25434285402297974,
+  "titres": [
+   "Télétravail",
+   "Atelier Lumière - Tous Home",
+   "Poser ses congés",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf",
+   "Notes de frais",
+   "Accueil des nouveaux arrivants"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ },
+ "T21": {
+  "meilleure_note": 0.3363015055656433,
+  "titres": [
+   "Télétravail",
+   "Projet Héliotrope (rachat)",
+   "Notes de frais",
+   "Plan de recrutement 2027",
+   "Accueil des nouveaux arrivants",
+   "Budget 2027"
+  ],
+  "espaces": [
+   "DIR",
+   "TOUS"
+  ]
+ },
+ "T22": {
+  "meilleure_note": 0.3306734561920166,
+  "titres": [
+   "Poser ses congés",
+   "Notes de frais",
+   "Télétravail",
+   "Accueil des nouveaux arrivants › charte-informatique.pdf",
+   "Accueil des nouveaux arrivants",
+   "Règlement intérieur : horaires et absences › consignes-incendie-scan.pdf"
+  ],
+  "espaces": [
+   "TOUS"
+  ]
+ }
+}

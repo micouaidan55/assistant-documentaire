@@ -126,7 +126,7 @@ def test_balise_refus_de_claude(base):
 def test_citation_pointe_vers_la_page(base):
     r = _assistant(base, ClaudeFactice()).repondre(U["paul"], "Combien de jours de télétravail ?")
     assert r.citations[0].titre == "Télétravail" and r.citations[0].url.startswith("https://x/TOUS/")
-    assert r.cout_usd > 0 and SEUIL_REFUS == 0.5
+    assert r.cout_usd > 0 and SEUIL_REFUS == 0.63
 
 
 def test_refus_signale_dans_jira_si_demande(base):
