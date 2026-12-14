@@ -5,6 +5,7 @@ description = "Assistant RAG qui synchronise Confluence et SharePoint en respect
 requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.14.0",
+    "fastapi>=0.168.0",
     "httpx>=0.28",
     "numpy>=2.5.5",
     "pillow>=13.0.0",
@@ -12,8 +13,10 @@ dependencies = [
     "pypdfium2>=5.15.2",
     "pytesseract>=0.3.13",
     "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
     "pyyaml>=6.0.4",
     "rank-bm25>=0.2.2",
+    "uvicorn>=0.56.0",
     "voyageai>=0.6.0",
 ]
 
@@ -21,7 +24,10 @@ dependencies = [
 demo = [
     "fpdf2>=2.9.0",
 ]
-dev = ["pytest>=9.2.0"]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
