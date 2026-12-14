@@ -1,4 +1,4 @@
-"""Synchronise les espaces Confluence suivis dans l'index local.
+"""Synchronise les espaces Confluence suivis, puis la bibliothèque SharePoint si config/sharepoint.yaml en nomme une.
 
 Lance : uv run python scripts/synchroniser.py
 """
