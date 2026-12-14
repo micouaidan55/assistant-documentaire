@@ -11,6 +11,7 @@ from .modeles import Utilisateur
 RACINE = Path(__file__).resolve().parents[2]
 CONFIG = RACINE / "config"
 CHEMIN_INDEX = RACINE / "data" / "index.json"
+CHEMIN_VECTEURS = RACINE / "data" / "vecteurs.npz"
 ESPACES_SUIVIS = ["TOUS", "RH", "DIR"]
 
 

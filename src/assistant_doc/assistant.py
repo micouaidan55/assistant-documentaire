@@ -1,0 +1,68 @@
+"""Le pipeline complet : question → recherche filtrée par les droits → verrou → Claude → réponse citée."""
+
+import time
+from dataclasses import dataclass, field
+
+from .config import CONFIG
+from .index import Index
+from .modeles import Passage, Utilisateur
+from .recherche import chercher_hybride
+from .reponse import Citation, generer
+
+# Sous cette note du reclasseur, aucun passage n'est jugé assez proche : on refuse sans appeler Claude.
+# Valeur de départ reprise du moteur assistant-rh-pme (0,56, calibrée sur 53 questions de droit du travail),
+# arrondie à 0,5 ; elle n'est PAS calibrée sur ce corpus (pas encore de jeu de questions).
+SEUIL_REFUS = 0.5
+MESSAGE_REFUS = "Je ne trouve pas la réponse dans les documents que vous pouvez consulter."
+
+
+@dataclass
+class Reponse:
+    texte: str
+    citations: list[Citation] = field(default_factory=list)
+    refus: bool = False
+    raison_refus: str | None = None
+    passages: list[tuple[Passage, float]] = field(default_factory=list)  # ce que Claude a reçu
+    appel_claude: bool = False
+    cout_usd: float = 0.0
+    duree_s: float = 0.0
+
+
+class Assistant:
+    def __init__(self, index: Index, vecteurs, vectoriseur, reclasseur, client, consigne: str | None = None):
+        self.index, self.vecteurs = index, vecteurs
+        self.vectoriseur, self.reclasseur, self.client = vectoriseur, reclasseur, client
+        self.consigne = consigne or (CONFIG / "consigne.md").read_text()
+
+    def repondre(self, utilisateur: Utilisateur, question: str) -> Reponse:
+        debut = time.perf_counter()
+        question = question.strip()[:1000]
+        notes = chercher_hybride(self.index, self.vecteurs, utilisateur, question, self.vectoriseur, self.reclasseur)
+        if not notes or max(n for _, n in notes) < SEUIL_REFUS:
+            meilleure = max((n for _, n in notes), default=0.0)
+            return Reponse(MESSAGE_REFUS, refus=True, passages=notes,
+                           raison_refus=f"Meilleure note {meilleure:.2f} sous le seuil {SEUIL_REFUS}.",
+                           duree_s=time.perf_counter() - debut)
+
+        g = generer(question, [p for p, _ in notes], self.client, self.consigne)
+        return Reponse(
+            texte=MESSAGE_REFUS if g.refus else g.texte,
+            citations=g.citations,
+            refus=g.refus,
+            raison_refus=g.raison_refus,
+            passages=notes,
+            appel_claude=True,
+            cout_usd=g.cout_usd,
+            duree_s=time.perf_counter() - debut,
+        )
+
+
+def charger_assistant() -> Assistant:
+    import anthropic
+
+    from .config import CHEMIN_INDEX, CHEMIN_VECTEURS
+    from .reclassement import ReclasseurVoyage
+    from .vecteurs import Vecteurs, VectoriseurVoyage
+
+    return Assistant(Index(CHEMIN_INDEX), Vecteurs(CHEMIN_VECTEURS), VectoriseurVoyage(), ReclasseurVoyage(),
+                     anthropic.Anthropic())
